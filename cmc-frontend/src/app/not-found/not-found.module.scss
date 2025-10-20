@@ -1,0 +1,152 @@
+@import "@/styles/variables";
+
+.wrapper {
+  position: relative;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: $spacing-xxl $spacing-md;
+  background: rgb(239, 239, 239);
+  overflow: hidden;
+}
+
+.bgDecor { display: none; }
+
+.card {
+  position: relative;
+  width: min(760px, 100%);
+  padding: clamp($spacing-xl, 4vw, $spacing-2xl);
+  border-radius: $border-radius-xl;
+  background:
+    radial-gradient(120% 100% at 100% 0%, rgba(255,255,255,.08), transparent 60%),
+    linear-gradient(135deg, lighten($primary-blue, 8%), darken($primary-blue, 6%));
+  color: $white;
+  box-shadow:
+    0 24px 60px rgba(13, 42, 77, 0.25),
+    0 6px 18px rgba(13, 42, 77, 0.18);
+  text-align: center;
+  border: 1px solid rgba(255,255,255,.16);
+  overflow: hidden;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(60rem 20rem at 50% -5rem, rgba(255,255,255,.12), transparent 60%);
+    pointer-events: none;
+  }
+}
+
+.badge {
+  position: absolute;
+  top: -22px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 66px;
+  height: 66px;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  color: #0d2a4d;
+  background: linear-gradient(135deg, #f5c046, #ffd27a);
+  box-shadow: 0 10px 30px rgba(245,192,70,.45);
+  font-size: 1.4rem;
+  border: 1px solid rgba(0,0,0,.06);
+  z-index: 10;
+}
+
+.code {
+  margin: $spacing-md 0 0;
+  font-size: clamp(64px, 12vw, 120px);
+  letter-spacing: .04em;
+  line-height: 1;
+  font-weight: 800;
+  color: rgba(255,255,255,.96);
+  text-shadow: 0 2px 0 rgba(0,0,0,.12);
+}
+
+.title {
+  margin: $spacing-sm 0 $spacing-md;
+  font-size: clamp($font-size-h4, 2.6vw, $font-size-h2);
+  font-weight: 700;
+  color: rgba(255,255,255,.97);
+}
+
+.text {
+  margin: 0 auto $spacing-xl;
+  max-width: 48ch;
+  color: rgba(255,255,255,.9);
+  line-height: 1.8;
+}
+
+/* ===== Actions (buttons) ===== */
+.actions {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: $spacing-sm;
+
+  @media (max-width: $breakpoint-tablet) {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .55rem;
+  padding: .95rem 1.15rem;
+  border-radius: $border-radius-lg;
+  font-weight: 500;
+  font-size: $font-size-small;
+  text-decoration: none;
+  transition:
+    transform $transition-fast,
+    box-shadow $transition-fast,
+    background-color $transition-fast,
+    color $transition-fast,
+    border-color $transition-fast;
+  border: 1px solid transparent;
+  will-change: transform;
+
+  svg { font-size: $font-size-small;}
+  &:hover { transform: translateY(-2px); }
+}
+
+.primary {
+  background: #f5c046;
+  color: #0d2a4d;
+  box-shadow: 0 10px 20px rgba(245,192,70,.35);
+  &:hover { box-shadow: 0 12px 26px rgba(245,192,70,.45); }
+}
+
+.secondary {
+  background: #7ee787;
+  color: #0d2a4d;
+  box-shadow: 0 10px 20px rgba(126,231,135,.28);
+  &:hover { box-shadow: 0 12px 26px rgba(126,231,135,.36); }
+}
+
+/* en card oscura, el outline y ghost quedan claros */
+.outline {
+  background: transparent;
+  color: $white;
+  border-color: rgba(255,255,255,.35);
+  &:hover { background: rgba(255,255,255,.08); }
+}
+
+.ghost {
+  background: rgba(255,255,255,.1);
+  color: $white;
+  &:hover { background: rgba(255,255,255,.16); }
+}
+
+/* ===== Small polish for white page context ===== */
+.wrapper:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(40rem 20rem at 50% 30%, rgba(0,0,0,.04), transparent 60%);
+}
